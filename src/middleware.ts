@@ -1,8 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { COOKIE, config as authConfig, same, tokenFor } from '@/lib/auth'
+import { RAEES_COOKIE, isRaees } from '@/lib/raees-auth'
 
 /** كل صفحة مقفولة ما عدا صفحة الدخول ومسارها، واللوجو، والنماذج العامة بالرمز (/f و/api/form). */
 export async function middleware(req: NextRequest) {
+  // منصة الريس (/raees): دخول منفصل بباسورد خاص بيه، ومالهاش علاقة بباسورد اللوحة
+  const p = req.nextUrl.pathname
+  if (p === '/raees' || p.startsWith('/raees/') || p.startsWith('/api/raees/')) {
+    if (p === '/raees/login' || p === '/api/raees/login') return NextResponse.next()
+    if (await isRaees(req.cookies.get(RAEES_COOKIE)?.value)) return NextResponse.next()
+    if (p.startsWith('/api/')) return new NextResponse('unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } })
+    const to = req.nextUrl.clone()
+    to.pathname = '/raees/login'
+    to.search = ''
+    return NextResponse.redirect(to)
+  }
+
   const { ready, password, secret } = authConfig()
   if (!ready) {
     return new NextResponse('اللوحة غير مهيأة بعد.', {
