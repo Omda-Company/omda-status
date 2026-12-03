@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "push-data": "node scripts/push-data.mjs"
+    "push-data": "node scripts/push-data.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/raees-refresh.test.mjs"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
