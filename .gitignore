@@ -15,3 +15,6 @@ Thumbs.db
 
 # نسخ PDF في الجذر
 /*.pdf
+# Vercel CLI (vercel link): ربط المشروع والمتغيرات المسحوبة، ما يتعملهمش commit
+.vercel
+.env.local
