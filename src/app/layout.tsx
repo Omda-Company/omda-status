@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Cairo } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 // خط Cairo للعناوين والنص: واضح، وأوزانه التقيلة (800، و900) للأرقام اللي عايزينها تلفت النظر
@@ -28,7 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: زيارات كل صفحة. ومنصة الريس (/raees) بتبعت شاشاتها لوحدها من raees.js */}
+        <Analytics />
+      </body>
     </html>
   )
 }

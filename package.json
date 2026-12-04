@@ -12,6 +12,7 @@
     "test": "node --experimental-strip-types --no-warnings --test tests/raees-refresh.test.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "exceljs": "^4.4.0",
     "next": "15.5.21",
     "react": "19.2.8",

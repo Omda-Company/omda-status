@@ -35,5 +35,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!login|api/login|api/form|f/|_next/static|_next/image|logo.png|favicon.ico|robots.txt).*)'],
+  // _vercel: سكريبت Vercel Analytics وإرسال الزيارات، لازم يعدّي من غير دخول
+  matcher: ['/((?!login|api/login|api/form|f/|_vercel|_next/static|_next/image|logo.png|favicon.ico|robots.txt).*)'],
 }
