@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { COOKIE, config as authConfig, same, tokenFor } from '@/lib/auth'
 import { RAEES_COOKIE, isRaees } from '@/lib/raees-auth'
+import { ACC_COOKIE, accUserId } from '@/lib/acc-auth'
 
 /** كل صفحة مقفولة ما عدا صفحة الدخول ومسارها، واللوجو، والنماذج العامة بالرمز (/f و/api/form). */
 export async function middleware(req: NextRequest) {
@@ -12,6 +13,17 @@ export async function middleware(req: NextRequest) {
     if (p.startsWith('/api/')) return new NextResponse('unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } })
     const to = req.nextUrl.clone()
     to.pathname = '/raees/login'
+    to.search = ''
+    return NextResponse.redirect(to)
+  }
+
+  // نظام الحسابات (/hesabat): دخول بالمستخدم من القاعدة، ومالوش علاقة بباسورد اللوحة ولا المنصة
+  if (p === '/hesabat' || p.startsWith('/hesabat/') || p.startsWith('/api/hesabat/')) {
+    if (p === '/hesabat/login' || p === '/api/hesabat/login') return NextResponse.next()
+    if (await accUserId(req.cookies.get(ACC_COOKIE)?.value)) return NextResponse.next()
+    if (p.startsWith('/api/')) return new NextResponse('unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } })
+    const to = req.nextUrl.clone()
+    to.pathname = '/hesabat/login'
     to.search = ''
     return NextResponse.redirect(to)
   }
